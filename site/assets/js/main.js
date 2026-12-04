@@ -105,8 +105,9 @@
       var novos = [];
       pendentes = pendentes.filter(function (el) {
         // Entra quando o topo chega a 90% da tela (ou se já ficou para trás, ex.: link para #agendar)
+        // Na primeira parte (.hero / .svc-hero), anima tudo na entrada mesmo quando empilhado no mobile
         var r = el.getBoundingClientRect();
-        if (r.top < limite) { novos.push({ el: el, r: r }); return false; }
+        if (r.top < limite || el.closest('.hero, .svc-hero')) { novos.push({ el: el, r: r }); return false; }
         return true;
       });
       // Ordem de leitura: de cima para baixo, da esquerda para a direita
